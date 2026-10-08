@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Border Sentinel 3D</title>
+  <meta name="description" content="AI-powered 3D border defense simulation with real-time threat detection and response" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <main id="app">
+    <canvas id="world" aria-label="3D border defense simulation"></canvas>
+    <div id="detection-layer" aria-hidden="true"></div>
+    <div id="scanline-overlay"></div>
+
+    <header class="hud hud-top">
+      <div class="brand">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Border Sentinel 3D</strong>
+          <span>Country A Control Room</span>
+        </div>
+      </div>
+      <div class="readout">
+        <span><i data-lucide="camera"></i> YOLO-CAM</span>
+        <strong id="detected-count">0</strong>
+      </div>
+      <div class="readout">
+        <span><i data-lucide="shield-alert"></i> Safety</span>
+        <strong id="safety-score">100%</strong>
+      </div>
+      <div class="readout score-readout">
+        <span><i data-lucide="zap"></i> Score</span>
+        <strong id="score-display">0</strong>
+      </div>
+      <div class="readout wave-readout">
+        <span><i data-lucide="radio"></i> Wave</span>
+        <strong id="wave-display">1</strong>
+      </div>
+      <label class="switch" title="Toggle AI-assisted autofire decisions">
+        <input id="autofire" type="checkbox" />
+        <span></span>
+        <b>Autofire</b>
+      </label>
+      <button id="night-btn" class="mode-btn" title="Toggle night vision mode" aria-label="Toggle night mode">
+        <i data-lucide="moon"></i>
+      </button>
+      <button id="weather-btn" class="mode-btn" title="Toggle dust storm" aria-label="Toggle weather">
+        <i data-lucide="cloud"></i>
+      </button>
+      <button id="sound-btn" class="sound-btn active" title="Sound effects on" aria-label="Toggle sound effects">
+        <i data-lucide="volume-2"></i>
+      </button>
+    </header>
+
+    <aside class="panel target-panel">
+      <div class="panel-heading">
+        <span><i data-lucide="scan-line"></i> Detections</span>
+        <strong id="threat-state">Clear</strong>
+      </div>
+      <div id="target-list" class="target-list"></div>
+    </aside>
+
+    <section class="panel command-panel">
+      <div class="selected-target">
+        <span>Selected Target</span>
+        <strong id="selected-target">None</strong>
+      </div>
+      <div class="command-grid">
+        <button id="alarm-btn" class="command alarm">
+          <i data-lucide="bell"></i>
+          <span>Start Alarm</span>
+        </button>
+        <button id="shoot-btn" class="command shoot">
+          <i data-lucide="crosshair"></i>
+          <span>Shoot</span>
+        </button>
+        <button id="uav-btn" class="command uav">
+          <i data-lucide="plane"></i>
+          <span>Send UAVs</span>
+        </button>
+      </div>
+    </section>
+
+    <aside class="panel log-panel">
+      <div class="panel-heading">
+        <span><i data-lucide="radio"></i> Control Log</span>
+      </div>
+      <div id="event-log" class="event-log"></div>
+    </aside>
+
+    <canvas id="minimap" width="220" height="220"></canvas>
+    <div id="fps-counter">-- FPS</div>
+    <div id="rank-badge"></div>
+
+    <dialog id="weapon-dialog" class="weapon-dialog">
+      <form method="dialog">
+        <div class="panel-heading">
+          <span><i data-lucide="target"></i> Mounted Weapons</span>
+          <button class="icon-btn" value="cancel" aria-label="Close weapon selector">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div id="weapon-options" class="weapon-options"></div>
+        <button id="fire-btn" value="fire" class="fire-btn">
+          <i data-lucide="zap"></i>
+          <span>Fire Selected</span>
+        </button>
+      </form>
+    </dialog>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
